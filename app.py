@@ -1,3 +1,10 @@
+from pathlib import Path
+import sys
+
+ROOT_DIR = Path(__file__).resolve().parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -58,13 +65,13 @@ def get_base_data():
     return df, factories
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(show_spinner="Preparing predictive model...")
 def get_model_bundle():
     model, metrics = load_model_and_metrics()
     if model is None or metrics is None:
         df, _ = get_base_data()
-        metrics = train_and_save_models(df)
-        model, metrics = load_model_and_metrics()
+        metrics = train_and_save_models(df, save_to_disk=False)
+        model = metrics.pop("_fitted_model")
     return model, metrics
 
 
@@ -267,6 +274,10 @@ with st.sidebar:
     filtered_df, base_matrix = compute_matrix_cached(
         tuple(selected_regions), tuple(selected_modes), df_all, model
     )
+
+    if filtered_df.empty or base_matrix.empty:
+        st.warning("No orders match the selected filters. Choose another region or ship mode.")
+        st.stop()
 
     available_products = sorted(filtered_df["Product Name"].unique())
     default_prod_idx = (

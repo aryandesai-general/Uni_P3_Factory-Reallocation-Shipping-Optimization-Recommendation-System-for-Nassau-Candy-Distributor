@@ -101,8 +101,7 @@ def _extract_feature_importance(best_name, pipeline):
     return [{"feature": k, "importance": round(v / total * 100.0, 2)} for k, v in items]
 
 
-def train_and_save_models(df: pd.DataFrame) -> dict:
-    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+def train_and_save_models(df: pd.DataFrame, save_to_disk: bool = True) -> dict:
     X = df[FEATURE_COLUMNS].copy()
     y = df[TARGET_COLUMN].astype(float).values
 
@@ -125,7 +124,6 @@ def train_and_save_models(df: pd.DataFrame) -> dict:
 
     best_name = min(results, key=lambda n: results[n]["mae"])
     best_model = fitted[best_name]
-    joblib.dump(best_model, MODEL_PATH)
 
     rf_imp = _extract_feature_importance("Random Forest", fitted["Random Forest"])
     payload = {
@@ -141,22 +139,36 @@ def train_and_save_models(df: pd.DataFrame) -> dict:
             "simulations combine the trained model with a distance-based transit adjustment."
         ),
     }
-    METRICS_PATH.write_text(json.dumps(payload, indent=2))
+
+    if save_to_disk:
+        MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        joblib.dump(best_model, MODEL_PATH)
+        METRICS_PATH.write_text(json.dumps(payload, indent=2))
+    else:
+        payload["_fitted_model"] = best_model
+
     return payload
 
 
 def load_model_and_metrics():
-    model = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
-    metrics = json.loads(METRICS_PATH.read_text()) if METRICS_PATH.exists() else None
-    return model, metrics
+    if not MODEL_PATH.exists() or not METRICS_PATH.exists():
+        return None, None
+    try:
+        model = joblib.load(MODEL_PATH)
+        metrics = json.loads(METRICS_PATH.read_text())
+        return model, metrics
+    except Exception:
+        return None, None
 
 
 def predict_scenario_lead_time(model, df: pd.DataFrame, target_factories: pd.Series) -> np.ndarray:
+    if df.empty:
+        return np.array([], dtype=float)
+
     current_dist = df["Distance Miles"].values
     target_dist = np.array(
-        [df.iloc[i][f"Dist_{f}"] for i, f in enumerate(target_factories)]
-        if len(df) < 500
-        else [df[f"Dist_{f}"].values[i] for i, f in enumerate(target_factories)]
+        [df[f"Dist_{f}"].values[i] for i, f in enumerate(target_factories)],
+        dtype=float,
     )
 
     if model is not None:
