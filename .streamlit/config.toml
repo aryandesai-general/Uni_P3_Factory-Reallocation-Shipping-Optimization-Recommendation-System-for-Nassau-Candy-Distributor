@@ -7,5 +7,4 @@ textColor = "#F1F5F9"
 font = "sans serif"
 
 [client]
-toolbarMode = "minimal"
-showErrorDetails = false
+toolbarMode = "viewer"

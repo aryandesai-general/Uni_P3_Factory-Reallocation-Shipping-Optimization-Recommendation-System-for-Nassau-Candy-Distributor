@@ -93,16 +93,8 @@ st.markdown(
     f"""
     <style>
     .stApp {{ background-color: {T['bg']}; color: {T['text']}; }}
-    .block-container {{ padding-top: 2.1rem; padding-bottom: 2.2rem; max-width: 1320px; }}
+    .block-container {{ padding-top: 3.3rem; padding-bottom: 2.2rem; max-width: 1320px; }}
     header[data-testid="stHeader"] {{ background: {T['bg']} !important; }}
-    #MainMenu, footer,
-    [data-testid="stDeployButton"],
-    [data-testid="stToolbarActions"],
-    [data-testid="stMainMenu"],
-    [data-testid="stElementToolbar"] {{
-        display: none !important;
-        visibility: hidden !important;
-    }}
 
     [data-testid="stSidebar"] {{
         background: linear-gradient(180deg, {T['sidebar_top']} 0%, {T['sidebar_bot']} 100%);
@@ -501,19 +493,16 @@ with tab_sim:
         st.plotly_chart(
             chart_factory_simulator_comparison(prod_rows, "Avg Distance Miles", "Distance (mi)", "Miles", theme=T),
             width="stretch",
-            config={"displayModeBar": False},
         )
     with c2:
         st.plotly_chart(
             chart_factory_simulator_comparison(prod_rows, "Predicted Lead Time Days", "Lead Time (d)", "Days", theme=T),
             width="stretch",
-            config={"displayModeBar": False},
         )
     with c3:
         st.plotly_chart(
             chart_factory_simulator_comparison(prod_rows, "Net Profit", "Net Profit ($)", "Net Profit ($)", theme=T),
             width="stretch",
-            config={"displayModeBar": False},
         )
 
     display_sim = prod_rows[
@@ -595,17 +584,17 @@ with tab_whatif:
 
     left, right = st.columns(2)
     with left:
-        st.plotly_chart(chart_regional_lead_comparison(regional_comp, theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_regional_lead_comparison(regional_comp, theme=T), width="stretch")
     with right:
-        st.plotly_chart(chart_regional_distance_comparison(regional_comp, theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_regional_distance_comparison(regional_comp, theme=T), width="stretch")
 
     left2, right2 = st.columns(2)
     with left2:
-        st.plotly_chart(chart_factory_load_balance(factory_load, theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_factory_load_balance(factory_load, theme=T), width="stretch")
     with right2:
-        st.plotly_chart(chart_lead_time_distribution(sim_df, theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_lead_time_distribution(sim_df, theme=T), width="stretch")
 
-    st.plotly_chart(chart_product_factory_heatmap(scored_matrix, theme=T), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(chart_product_factory_heatmap(scored_matrix, theme=T), width="stretch")
 
     state_summary = filtered_df.groupby("State/Province", as_index=False).agg(
         Orders=("Row ID", "count"),
@@ -613,7 +602,7 @@ with tab_whatif:
         Lon=("Customer Lon", "first"),
         AvgDist=("Distance Miles", "mean"),
     )
-    st.plotly_chart(chart_network_map(factories_df, state_summary, factory_load, theme=T), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(chart_network_map(factories_df, state_summary, factory_load, theme=T), width="stretch")
 
 with tab_recs:
     keep_count = int((recs_df["Action"] == "Keep").sum())
@@ -623,16 +612,16 @@ with tab_recs:
         unsafe_allow_html=True,
     )
 
-    st.plotly_chart(chart_impact_bubble(recs_df, theme=T), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(chart_impact_bubble(recs_df, theme=T), width="stretch")
 
     col_a, col_b = st.columns([1.15, 1.0])
     with col_a:
-        st.plotly_chart(chart_recommendation_gains(recs_df, theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_recommendation_gains(recs_df, theme=T), width="stretch")
     with col_b:
         pareto_df = run_pareto_sweep(
             filtered_df, base_matrix, model=model, steps=11, max_factory_share=max_factory_share
         )
-        st.plotly_chart(chart_pareto_tradeoff(pareto_df, speed_weight, theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_pareto_tradeoff(pareto_df, speed_weight, theme=T), width="stretch")
 
     show_only_moves = st.checkbox("Show only recommended moves", value=False)
     table_df = recs_df[recs_df["Action"] == "Reassign"].copy() if show_only_moves else recs_df.copy()
@@ -718,7 +707,7 @@ with tab_model:
     )
 
     if model_metrics.get("feature_importance_rf"):
-        st.plotly_chart(chart_feature_importance(model_metrics["feature_importance_rf"], theme=T), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(chart_feature_importance(model_metrics["feature_importance_rf"], theme=T), width="stretch")
 
     st.subheader("Data & Modeling Assumptions")
     st.markdown(
