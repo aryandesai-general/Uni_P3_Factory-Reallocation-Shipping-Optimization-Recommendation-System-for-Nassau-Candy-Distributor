@@ -1,0 +1,5 @@
+Region,Orders,Current_Lead,Recommended_Lead,Current_Distance,Recommended_Distance,Current_Net_Profit,Recommended_Net_Profit,Lead_Saved_Days,Distance_Saved_Miles,Profit_Delta
+Atlantic,2986,3.913,2.645,1458.039,749.808,18753.117,22774.772,1.267,708.231,4021.655
+Gulf,1620,3.959,3.306,1090.438,718.572,11342.617,12480.762,0.653,371.866,1138.145
+Interior,2335,4.054,3.046,1020.643,484.677,16840.535,19173.996,1.008,535.966,2333.462
+Pacific,3253,3.942,4.382,1271.978,1506.56,22446.819,21059.518,-0.439,-234.582,-1387.301

@@ -1,0 +1,134 @@
+{
+  "uncapped": {
+    "comparison": {
+      "orders": 10194,
+      "sales": 141783.63,
+      "curr_avg_distance": 1240.0588,
+      "new_avg_distance": 925.6005,
+      "distance_saved_pct": 25.3583,
+      "curr_total_distance": 12641159.1953,
+      "new_total_distance": 9435571.3374,
+      "curr_avg_lead": 3.9618,
+      "new_avg_lead": 3.3962,
+      "lead_saved_days": 0.5656,
+      "lead_saved_pct": 14.2774,
+      "curr_net_profit": 69383.0886,
+      "new_net_profit": 75489.0493,
+      "profit_delta": 6105.9607,
+      "profit_delta_pct": 8.8004,
+      "curr_net_margin_pct": 48.9359,
+      "new_net_margin_pct": 53.2424,
+      "curr_freight": 24059.7114,
+      "new_freight": 17953.7507,
+      "freight_saved_pct": 25.3784,
+      "curr_co2_kg": 1355.5229,
+      "new_co2_kg": 1009.9333,
+      "co2_saved_pct": 25.4949
+    },
+    "reassignments": 12,
+    "alerts_by_severity": {
+      "Warning": 13,
+      "Critical": 2,
+      "Info": 1
+    }
+  },
+  "cap45": {
+    "comparison": {
+      "orders": 10194,
+      "sales": 141783.63,
+      "curr_avg_distance": 1240.0588,
+      "new_avg_distance": 975.9182,
+      "distance_saved_pct": 21.3007,
+      "curr_total_distance": 12641159.1953,
+      "new_total_distance": 9948510.005,
+      "curr_avg_lead": 3.9618,
+      "new_avg_lead": 3.5049,
+      "lead_saved_days": 0.457,
+      "lead_saved_pct": 11.5343,
+      "curr_net_profit": 69383.0886,
+      "new_net_profit": 74508.5335,
+      "profit_delta": 5125.4449,
+      "profit_delta_pct": 7.3872,
+      "curr_net_margin_pct": 48.9359,
+      "new_net_margin_pct": 52.5509,
+      "curr_freight": 24059.7114,
+      "new_freight": 18934.2665,
+      "freight_saved_pct": 21.303,
+      "curr_co2_kg": 1355.5229,
+      "new_co2_kg": 1064.9988,
+      "co2_saved_pct": 21.4326
+    },
+    "reassignments": 12,
+    "alerts_by_severity": {
+      "Warning": 13,
+      "Critical": 1
+    }
+  },
+  "model": {
+    "best_model": "Random Forest",
+    "train_rows": 8155,
+    "test_rows": 2039,
+    "target": "Lead Time Days",
+    "models": {
+      "Ridge Regression": {
+        "mae": 0.7933,
+        "rmse": 0.9836,
+        "r2": 0.6783
+      },
+      "Random Forest": {
+        "mae": 0.7771,
+        "rmse": 0.9577,
+        "r2": 0.695
+      },
+      "HistGradientBoosting": {
+        "mae": 0.7825,
+        "rmse": 0.9588,
+        "r2": 0.6943
+      }
+    },
+    "feature_importance_rf": [
+      {
+        "feature": "Ship Mode",
+        "importance": 91.25
+      },
+      {
+        "feature": "Distance Miles",
+        "importance": 2.49
+      },
+      {
+        "feature": "Order DayOfWeek",
+        "importance": 1.6
+      },
+      {
+        "feature": "Order Month",
+        "importance": 1.55
+      },
+      {
+        "feature": "Units",
+        "importance": 1.17
+      },
+      {
+        "feature": "Product Name",
+        "importance": 0.89
+      },
+      {
+        "feature": "Region",
+        "importance": 0.58
+      },
+      {
+        "feature": "Order Quarter",
+        "importance": 0.27
+      },
+      {
+        "feature": "Current Factory",
+        "importance": 0.17
+      },
+      {
+        "feature": "Division",
+        "importance": 0.04
+      }
+    ],
+    "distance_lead_corr": 0.0058,
+    "note": "Historical lead time is primarily driven by Ship Mode; cross-factory simulations combine the trained model with a distance-based transit adjustment."
+  }
+}

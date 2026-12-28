@@ -1,0 +1,67 @@
+{
+  "best_model": "Random Forest",
+  "train_rows": 8155,
+  "test_rows": 2039,
+  "target": "Lead Time Days",
+  "models": {
+    "Ridge Regression": {
+      "mae": 0.7933,
+      "rmse": 0.9836,
+      "r2": 0.6783
+    },
+    "Random Forest": {
+      "mae": 0.7771,
+      "rmse": 0.9577,
+      "r2": 0.695
+    },
+    "HistGradientBoosting": {
+      "mae": 0.7825,
+      "rmse": 0.9588,
+      "r2": 0.6943
+    }
+  },
+  "feature_importance_rf": [
+    {
+      "feature": "Ship Mode",
+      "importance": 91.25
+    },
+    {
+      "feature": "Distance Miles",
+      "importance": 2.49
+    },
+    {
+      "feature": "Order DayOfWeek",
+      "importance": 1.6
+    },
+    {
+      "feature": "Order Month",
+      "importance": 1.55
+    },
+    {
+      "feature": "Units",
+      "importance": 1.17
+    },
+    {
+      "feature": "Product Name",
+      "importance": 0.89
+    },
+    {
+      "feature": "Region",
+      "importance": 0.58
+    },
+    {
+      "feature": "Order Quarter",
+      "importance": 0.27
+    },
+    {
+      "feature": "Current Factory",
+      "importance": 0.17
+    },
+    {
+      "feature": "Division",
+      "importance": 0.04
+    }
+  ],
+  "distance_lead_corr": 0.0058,
+  "note": "Historical lead time is primarily driven by Ship Mode; cross-factory simulations combine the trained model with a distance-based transit adjustment."
+}

@@ -1,0 +1,17 @@
+Severity,Category,Item,Message,Impact
+Critical,Factory Overload Risk,Secret Factory,"Secret Factory absorbs 98.9% of all filtered orders (up from 2.1%, +9,860 orders). Consider enabling a capacity cap in the sidebar.",98.9% network share
+Critical,Profit Erosion,Kazookles,Projected net margin is -7.6% even at The Other Factory. Freight cost exceeds gross profit for this low-margin SKU.,-$91.92 net profit
+Warning,Equipment Compatibility,Wonka Bar - Fudge Mallows,Secret Factory does not currently produce Chocolate SKUs. Verify line readiness and food-safety certification before migrating.,"1,818 orders affected"
+Warning,Equipment Compatibility,Wonka Bar - Milk Chocolate,Secret Factory does not currently produce Chocolate SKUs. Verify line readiness and food-safety certification before migrating.,"2,137 orders affected"
+Warning,Equipment Compatibility,Wonka Bar - Nutty Crunch Surprise,Secret Factory does not currently produce Chocolate SKUs. Verify line readiness and food-safety certification before migrating.,"1,810 orders affected"
+Warning,Equipment Compatibility,Wonka Bar - Triple Dazzle Caramel,Secret Factory does not currently produce Chocolate SKUs. Verify line readiness and food-safety certification before migrating.,"2,015 orders affected"
+Warning,Equipment Compatibility,Wonka Bar -Scrumdiddlyumptious,Secret Factory does not currently produce Chocolate SKUs. Verify line readiness and food-safety certification before migrating.,"2,064 orders affected"
+Warning,Low Sample Confidence,Everlasting Gobstopper,Only 3 historical order(s) support moving Everlasting Gobstopper from Secret Factory to The Other Factory. Validate demand before retooling.,3 orders
+Warning,Low Sample Confidence,Fizzy Lifting Drinks,Only 6 historical order(s) support moving Fizzy Lifting Drinks from Sugar Shack to Secret Factory. Validate demand before retooling.,6 orders
+Warning,Low Sample Confidence,Fun Dip,Only 3 historical order(s) support moving Fun Dip from Sugar Shack to Secret Factory. Validate demand before retooling.,3 orders
+Warning,Low Sample Confidence,Hair Toffee,Only 4 historical order(s) support moving Hair Toffee from The Other Factory to Lot's O' Nuts. Validate demand before retooling.,4 orders
+Warning,Low Sample Confidence,Laffy Taffy,Only 10 historical order(s) support moving Laffy Taffy from Sugar Shack to Wicked Choccy's. Validate demand before retooling.,10 orders
+Warning,Low Sample Confidence,Nerds,Only 4 historical order(s) support moving Nerds from Sugar Shack to Wicked Choccy's. Validate demand before retooling.,4 orders
+Warning,Low Sample Confidence,SweeTARTS,Only 10 historical order(s) support moving SweeTARTS from Sugar Shack to Secret Factory. Validate demand before retooling.,10 orders
+Warning,Regional Service Trade-off,Pacific,Pacific sees an average lead-time increase of 0.44 days under this configuration.,+0.44 days
+Info,Idle Capacity / Transition,Sugar Shack,All 33 orders move out of Sugar Shack. Plan workforce transition or reassign overflow volume.,-33 orders

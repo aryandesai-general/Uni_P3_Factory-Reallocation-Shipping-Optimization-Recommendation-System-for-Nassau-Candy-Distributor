@@ -1,0 +1,5 @@
+Ship Mode,Orders,Units,Sales,Avg_Distance_Miles,Avg_Lead_Days,Std_Lead_Days,Est_Freight,Net_Margin_Pct
+First Class,1548,5724,21319.39,1238.8,2.18,0.77,5001.11,41.56
+Same Day,547,1975,7113.67,1229.49,0.04,0.21,2337.0,32.75
+Second Class,1979,7546,27860.22,1237.99,3.24,1.19,5048.21,47.22
+Standard Class,6120,23409,85490.35,1241.99,5.0,1.02,11673.4,52.33
