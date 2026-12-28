@@ -437,22 +437,47 @@ with tab_sim:
     rec_factory = rec_row["Recommended Factory"]
     prod_rows["Is Recommended"] = prod_rows["Candidate Factory"] == rec_factory
 
-    if curr_factory == rec_factory:
-        st.markdown(
-            f'<div class="callout"><strong>Hold at {curr_factory}:</strong> '
-            f'{selected_product} is already placed at the optimal factory '
-            f'({int(rec_row["Orders"]):,} orders).</div>',
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown(
-            f'<div class="callout"><strong>Move {curr_factory} → {rec_factory}</strong> for '
-            f'<b>{selected_product}</b> ({int(rec_row["Orders"]):,} orders) · '
-            f'<b>{rec_row["Distance Saved Miles"]:+,.0f} mi/order</b> · '
-            f'<b>{rec_row["Lead Time Saved Days"]:+.2f}d faster</b> · '
-            f'<b>{fmt_signed_usd(rec_row["Profit Delta"])} profit</b></div>',
-            unsafe_allow_html=True,
-        )
+    is_hold = curr_factory == rec_factory
+    action_label = "Hold Current" if is_hold else "Recommended Move"
+    action_color = T["secondary"] if is_hold else T["primary"]
+    action_bg = "rgba(56,189,248,0.15)" if is_hold else "rgba(16,185,129,0.15)"
+    dist_saved = float(rec_row["Distance Saved Miles"])
+    lead_saved = float(rec_row["Lead Time Saved Days"])
+    profit_chg = float(rec_row["Profit Delta"])
+
+    st.markdown(
+        f"""
+        <div style="background:{T['card']};border:1px solid {T['border']};border-left:4px solid {action_color};border-radius:12px;padding:0.9rem 1.05rem;margin-bottom:0.85rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.65rem;">
+                <span style="font-size:0.98rem;font-weight:750;color:{T['text']};">{selected_product}</span>
+                <span style="font-size:0.71rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:3px 9px;border-radius:999px;background:{action_bg};color:{action_color};border:1px solid {action_color};">{action_label}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.7rem;">
+                <div>
+                    <div style="font-size:0.7rem;color:{T['muted']};text-transform:uppercase;letter-spacing:0.04em;">Factory Route</div>
+                    <div style="font-size:0.88rem;font-weight:700;color:{T['text']};">{curr_factory if is_hold else f"{curr_factory} → {rec_factory}"}</div>
+                </div>
+                <div>
+                    <div style="font-size:0.7rem;color:{T['muted']};text-transform:uppercase;letter-spacing:0.04em;">Orders</div>
+                    <div style="font-size:0.92rem;font-weight:700;color:{T['text']};">{int(rec_row["Orders"]):,}</div>
+                </div>
+                <div>
+                    <div style="font-size:0.7rem;color:{T['muted']};text-transform:uppercase;letter-spacing:0.04em;">Distance</div>
+                    <div style="font-size:0.92rem;font-weight:700;color:{T['primary'] if dist_saved >= 0 else T['danger']};">{f"-{dist_saved:,.0f} mi/order" if dist_saved >= 0 else f"+{abs(dist_saved):,.0f} mi/order"}</div>
+                </div>
+                <div>
+                    <div style="font-size:0.7rem;color:{T['muted']};text-transform:uppercase;letter-spacing:0.04em;">Lead Time</div>
+                    <div style="font-size:0.92rem;font-weight:700;color:{T['primary'] if lead_saved >= 0 else T['danger']};">{f"-{lead_saved:.2f} days" if lead_saved >= 0 else f"+{abs(lead_saved):.2f} days"}</div>
+                </div>
+                <div>
+                    <div style="font-size:0.7rem;color:{T['muted']};text-transform:uppercase;letter-spacing:0.04em;">Net Profit</div>
+                    <div style="font-size:0.92rem;font-weight:700;color:{T['primary'] if profit_chg >= 0 else T['danger']};">{fmt_signed_usd(profit_chg)}</div>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
         f'<div class="legend-pills">'
